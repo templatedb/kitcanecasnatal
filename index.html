@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWL4HSSD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kit Canecas de Natal 2 em 1</title>
@@ -149,7 +156,7 @@ h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:900}h2{font-size:clamp(1.6rem,4v
 .bonlead{font-size:1.1rem;font-weight:700}.fc p{font-size:1.02rem;font-weight:800;line-height:1.3}.fc.more b{font-weight:900}
 .frases h3{font-size:1.7rem}.perk{font-weight:800}
 @media(max-width:700px){h1{font-size:1.8rem}h2{font-size:1.5rem}.fc p{font-size:.98rem}.frases h3{font-size:1.4rem}}
-</style>
+.vsl{background:var(--bg)}.vlead{text-align:center;max-width:520px;margin:0 auto 22px;color:var(--muted);font-weight:700}.vbox{max-width:360px;margin:0 auto;border:3px solid var(--gold);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(23,74,56,.3)}.vbox video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}.vnote{text-align:center;max-width:440px;margin:16px auto 0;font-size:.9rem;color:var(--muted);font-weight:700}</style>
 </head>
 <body>
 
@@ -169,6 +176,21 @@ h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:900}h2{font-size:clamp(1.6rem,4v
     </div>
   </div>
 </header>
+
+<section class="vsl" id="video">
+  <div class="wrap">
+    <h2>Assista em menos de 1 minuto</h2>
+    <p class="vlead">Veja como o kit ajuda você a montar presentes personalizados.</p>
+    <div class="vbox">
+      <video controls playsinline preload="metadata" poster="vsl-poster.jpg" aria-label="Vídeo de apresentação do Kit Canecas de Natal">
+        <source src="vsl.mp4" type="video/mp4">
+        Seu navegador não consegue reproduzir este vídeo.
+      </video>
+    </div>
+    <p class="vnote">O kit é 100% digital: você recebe as artes para personalizar e imprimir. Nenhum item físico é enviado.</p>
+    <p class="center" style="margin-top:22px"><a class="btn" href="#oferta" data-cta>QUERO MEU KIT DE NATAL</a></p>
+  </div>
+</section>
 
 <section class="pain">
   <div class="wrap box">
@@ -310,7 +332,7 @@ h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:900}h2{font-size:clamp(1.6rem,4v
 <script>
 // ===== CONFIGURAÇÃO DA OFERTA — edite aqui =====
 const CONFIG={
-  price:"R$ 19,90",                    // preço
+  price:"R$ 13,99",                    // preço
   conditions:"Produto digital · acesso por e-mail após a compra", // ex.: "ou 12x de R$ 0,00 no cartão"
   checkoutUrl:"https://pay.cakto.com.br/6zrxggi_1373712"                       // link de checkout; vazio = botão rola até a oferta
 };
