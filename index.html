@@ -430,6 +430,67 @@ const TESTIMONIALS=[
     show("Todos")
   }
 })();
+
+// ===== RASTREAMENTO (envia eventos ao Google Analytics via Tag Manager) =====
+(function(){
+  function ev(n,p){try{p=p||{};gtag("event",n,p)}catch(e){}}
+  var price=parseFloat(String(CONFIG.price).replace(/[^0-9,]/g,"").replace(",","."))||0;
+  function where(el){
+    if(el.closest(".sticky"))return"botao_fixo";
+    if(el.closest("header"))return"topo";
+    if(el.closest("#oferta"))return"oferta";
+    if(el.closest(".sol"))return"solucao";
+    if(el.closest(".emo"))return"emocional";
+    if(el.closest(".bonsec"))return"bonus";
+    if(el.closest("#faq")||el.closest(".faq"))return"faq";
+    return"meio_da_pagina"
+  }
+  // cliques nos botoes de compra
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("[data-cta]");if(!a)return;
+    var loc=where(a),lab=(a.textContent||"").trim();
+    ev("cta_click",{cta_text:lab,cta_location:loc,transport_type:"beacon"});
+    if(CONFIG.checkoutUrl)ev("begin_checkout",{currency:"BRL",value:price,cta_location:loc,transport_type:"beacon"})
+  },true);
+  // video
+  var v=document.getElementById("hv");
+  if(v){
+    var started=false,unm=false,marks={25:0,50:0,75:0,100:0};
+    v.addEventListener("play",function(){if(!started){started=true;ev("video_start",{video_title:"VSL",autoplay:true})}});
+    v.addEventListener("volumechange",function(){if(!v.muted&&!unm){unm=true;ev("video_unmute",{video_title:"VSL"})}});
+    v.addEventListener("timeupdate",function(){
+      if(!v.duration)return;var pc=v.currentTime/v.duration*100;
+      [25,50,75].forEach(function(m){if(pc>=m&&!marks[m]){marks[m]=1;ev("video_progress",{video_title:"VSL",video_percent:m})}})
+    });
+    v.addEventListener("ended",function(){if(!marks[100]){marks[100]=1;ev("video_progress",{video_title:"VSL",video_percent:100})}})
+  }
+  // rolagem
+  var sd={25:0,50:0,75:0,90:0};
+  window.addEventListener("scroll",function(){
+    var h=document.documentElement,t=h.scrollHeight-h.clientHeight;if(t<=0)return;var pc=(h.scrollTop||document.body.scrollTop)/t*100;
+    [25,50,75,90].forEach(function(m){if(pc>=m&&!sd[m]){sd[m]=1;ev("scroll_depth",{percent_scrolled:m})}})
+  },{passive:true});
+  // secoes vistas
+  if(window.IntersectionObserver){
+    var names={pain:"dor_e_solucao",proof:"depoimentos",tight:"kit_e_galeria",bonsec:"bonus",ben:"beneficios",emo:"emocional",oferta:"oferta"};
+    var secs=[].slice.call(document.querySelectorAll("section"));
+    var seen={};
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){var k=en.target.getAttribute("data-sec");if(k&&!seen[k]){seen[k]=1;ev("section_view",{section_name:k})}}
+    })},{threshold:.35});
+    secs.forEach(function(s){
+      var k=s.id||(s.className?s.className.split(" ")[0]:"")||"";
+      if(k){s.setAttribute("data-sec",names[k]||k);io.observe(s)}
+    })
+  }
+  // abas da galeria
+  var tb=document.getElementById("tabs");
+  if(tb)tb.addEventListener("click",function(e){var b=e.target.closest("button");if(b)ev("gallery_tab",{tab_name:b.textContent})});
+  // perguntas frequentes
+  [].forEach.call(document.querySelectorAll("details"),function(d){
+    d.addEventListener("toggle",function(){if(d.open){var s=d.querySelector("summary");ev("faq_open",{question:s?s.textContent.trim():""})}})
+  })
+})();
 </script>
 </body>
 </html>
