@@ -202,7 +202,7 @@ h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:900}h2{font-size:clamp(1.6rem,4v
 @keyframes glow{0%,100%{box-shadow:0 0 0 7px rgba(214,179,106,.25),0 30px 70px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 12px rgba(214,179,106,.4),0 30px 80px rgba(214,179,106,.28)}}
 @keyframes shine{0%,60%{left:-70%}100%{left:130%}}
 @media(max-width:700px){.ob .price{font-size:2.6rem}.cats .cat{animation-duration:5s}@keyframes floaty{0%,100%{transform:translate(-9px,0) rotate(var(--r))}50%{transform:translate(9px,-8px) rotate(calc(var(--r)*-1))}}}
-@media(prefers-reduced-motion:reduce){.ob,.ob .price,.ob .btn,.ob .btn::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.ob,.ob .price,.ob .btn::after{animation:none!important}}
 .bon .bc:nth-child(1) .img,.bon .bc:nth-child(3) .img{background:#D9E6DE}.bon .bc:nth-child(2) .img,.bon .bc:nth-child(4) .img{background:#F3E3C0}.bon .bc:nth-child(5) .img,.bon .bc:nth-child(6) .img{background:#F1D6D9}
 .cats{display:none!important}
 .carousel{overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);margin-top:26px;padding:18px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -280,6 +280,25 @@ footer{font-size:.75rem;padding:20px 14px}
 .tc.stat b{display:block;color:var(--gold);font-size:2.6rem;font-weight:900;line-height:1.05}
 .tc.stat span{font-weight:800;font-size:1.1rem;color:var(--cream)}
 @media(max-width:700px){.tc.stat{min-height:110px}.tc.stat b{font-size:2rem}.tc.stat .rs{font-size:1.5rem}.tc.stat span{font-size:.95rem}}
+.deadline{max-width:560px;margin:16px auto 0;background:var(--wine);color:#fff;border:3px solid var(--gold);border-radius:18px;padding:12px 16px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.35);animation:glow 3.2s ease-in-out infinite}
+.deadline .dl1{font-weight:800;font-size:1.05rem;line-height:1.25}
+.deadline .dl2{margin-top:4px;font-weight:700;color:var(--gold)}.deadline .dl2 b{font-size:1.25rem;font-variant-numeric:tabular-nums;color:#fff}
+.ob .exb{margin:8px 0 6px;background:var(--gold);color:var(--pine);border:2px dashed var(--pine);border-radius:14px;padding:11px 12px;font-weight:800;font-size:.95rem;text-align:center}
+.ob .exb b{color:var(--wine)}
+@media(max-width:700px){.deadline{padding:10px 12px}.deadline .dl1{font-size:.92rem}.deadline .dl2 b{font-size:1.1rem}.ob .exb{font-size:.85rem}}
+/* ===== botões CTA: pulinho sutil ===== */
+@keyframes hop{0%,52%,100%{transform:translateY(0)}58%{transform:translateY(-5px)}64%{transform:translateY(0)}70%{transform:translateY(-3px)}76%{transform:translateY(0)}}
+.btn,.ob .btn{animation:hop 3.2s ease-in-out infinite}
+@media(max-width:700px){@keyframes hop{0%,52%,100%{transform:translateY(0)}58%{transform:translateY(-4px)}64%{transform:translateY(0)}70%{transform:translateY(-2px)}76%{transform:translateY(0)}}}
+.hero .grid .vwrap{grid-area:i;width:100%;max-width:300px;margin:0 auto}
+.hero .grid .vwrap .hvid{max-width:none;margin:0}
+@media(min-width:860px){.hero .grid .vwrap{max-width:360px}}
+.vcap{margin:12px 0 0;text-align:center;color:var(--cream);font-weight:800;font-size:.95rem;line-height:1.3}
+@media(max-width:700px){.hero .grid .vwrap{max-width:230px}.vcap{font-size:.82rem;margin-top:8px}}
+/* ===== botões CTA: pulando o tempo todo ===== */
+@keyframes jump{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-6px) scale(1.02)}50%{transform:translateY(0) scale(1.035)}75%{transform:translateY(-3px) scale(1.01)}}
+.btn,.ob .btn{animation:jump 1.5s ease-in-out infinite}
+@media(max-width:700px){@keyframes jump{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-4px) scale(1.02)}50%{transform:translateY(0) scale(1.03)}75%{transform:translateY(-2px) scale(1.01)}}}
 </style>
 </head>
 <body>
@@ -290,7 +309,7 @@ footer{font-size:.75rem;padding:20px 14px}
     <div class="brand">Kit Presente de Natal</div>
     <div class="grid">
       <h1>Saia do Presente Óbvio e Monte Lembrancinhas Inesquecíveis de Natal por Apenas <span id="h1price">R$ 13,99</span></h1>
-      <div class="hvid"><video id="hv" autoplay muted loop playsinline preload="auto" controls poster="vsl-poster.jpg" aria-label="Vídeo do Kit Presente de Natal"><source src="vsl.mp4" type="video/mp4"></video></div>
+      <div class="vwrap"><div class="hvid"><video id="hv" autoplay muted loop playsinline preload="auto" controls poster="previa-poster.jpg" aria-label="Prévia do que vai dentro do produto"><source src="previa.mp4" type="video/mp4"></video></div><p class="vcap">Prévia do que vai dentro do produto, e tem muito mais categorias e opções</p></div>
       <div class="hb">
         <p class="sub">+120 moldes digitais, 50 frases humoradas e mais 6 bônus</p>
         <a class="btn" href="#oferta" data-scroll>QUERO CONHECER O KIT DIGITAL E TODOS OS BÔNUS</a>
@@ -301,6 +320,10 @@ footer{font-size:.75rem;padding:20px 14px}
 <section class="offer" id="oferta">
   <div class="wrap">
     <h2>Seu Natal mais criativo começa aqui!</h2>
+    <div class="deadline" id="deadline" hidden>
+      <div class="dl1">Oferta válida até <span id="dlwhen">amanhã</span>, depois volta ao preço original</div>
+      <div class="dl2">Termina em <b id="dlcount">--:--:--</b></div>
+    </div>
     <div class="ob">
       <h3>O que você recebe</h3>
       <div class="pp">
@@ -487,7 +510,8 @@ footer{font-size:.75rem;padding:20px 14px}
 const CONFIG={
   price:"R$ 13,99",                    // preço
   conditions:"Produto digital · acesso por e-mail após a compra", // ex.: "ou 12x de R$ 0,00 no cartão"
-  checkoutUrl:"https://pay.cakto.com.br/6zrxggi_1373712"                       // link de checkout; vazio = botão rola até a oferta
+  checkoutUrl:"https://pay.cakto.com.br/6zrxggi_1373712",
+  offerEnd:"2026-12-05T23:59:59-03:00" // fim real da oferta (Brasília). Depois dessa data o aviso some sozinho                       // link de checkout; vazio = botão rola até a oferta
 };
 // ===============================================
 document.getElementById("price").textContent=CONFIG.price;
@@ -635,6 +659,29 @@ const TESTIMONIALS=[
   [].forEach.call(document.querySelectorAll("details"),function(d){
     d.addEventListener("toggle",function(){if(d.open){var s=d.querySelector("summary");ev("faq_open",{question:s?s.textContent.trim():""})}})
   })
+})();
+
+// ===== prazo da oferta (usa CONFIG.offerEnd; some sozinho quando o prazo acaba) =====
+(function(){
+  var dl=document.getElementById("deadline");
+  if(!dl||!CONFIG.offerEnd)return;
+  var end=new Date(CONFIG.offerEnd).getTime();if(isNaN(end))return;
+  var when=document.getElementById("dlwhen"),cnt=document.getElementById("dlcount");
+  function p(n){return(n<10?"0":"")+n}
+  function label(){
+    var a=new Date(),b=new Date(end);
+    var da=new Date(a.getFullYear(),a.getMonth(),a.getDate()).getTime(),db=new Date(b.getFullYear(),b.getMonth(),b.getDate()).getTime();
+    var diff=Math.round((db-da)/86400000);
+    if(diff<=0)return"hoje";if(diff===1)return"amanhã";return p(b.getDate())+"/"+p(b.getMonth()+1)
+  }
+  function tick(){
+    var left=end-Date.now();
+    if(left<=0){dl.hidden=true;return false}
+    var s=Math.floor(left/1000),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
+    cnt.textContent=(d?d+"d ":"")+p(hh)+":"+p(mm)+":"+p(ss);when.textContent=label();
+    dl.hidden=false;return true
+  }
+  if(tick()){var iv=setInterval(function(){if(!tick())clearInterval(iv)},1000)}
 })();
 </script>
 </body>
