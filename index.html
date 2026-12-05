@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google Tag Manager + Google Analytics (mesmos IDs da página anterior) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWL4HSSD"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T18FC7KKZ4"></script>
+<script>gtag('config','G-T18FC7KKZ4',{send_page_view:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kit Digital de Natal</title>
@@ -87,7 +97,7 @@ footer{background:#06190f}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes glow{0%,100%{filter:brightness(1) drop-shadow(0 0 0 #ffd54f00)}50%{filter:brightness(1.25) drop-shadow(0 0 16px #ffd54f)}}
 @keyframes shine{0%{left:-60%}55%,100%{left:140%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn::after{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:800px){.hero,.main,.plans{grid-template-columns:1fr}.wrap{padding:34px 16px}.hero{text-align:center;gap:14px}.sub{font-size:.9rem}.ticks{display:inline-block;text-align:left;font-size:.92rem}.fan{max-width:250px;margin:0 auto}.lead{margin-bottom:20px;font-size:.92rem}.card{padding:18px}.mw{width:110px;margin-bottom:10px}.bonus,.bonus.rev{grid-template-columns:104px 1fr;gap:14px;text-align:left;padding:14px;margin:12px 0;border-radius:18px}.bonus.rev .stage{order:0}.bonus::before{font-size:3.6rem;right:10px}.stage{padding-bottom:10px}.stage::after{height:10px}.bx,.rev .bx{width:104px;transform:perspective(700px) rotateY(-8deg)}.cbox{width:104px;height:150px;padding:10px 6px;border-left-width:8px}.cbox span{font-size:.55rem;padding:2px 8px}.cbox i{font-size:2rem}.cbox b{font-size:.6rem}.bonus h3{font-size:1.05rem}.bonus p{font-size:.88rem}.num{font-size:.68rem;padding:2px 10px;margin-bottom:6px}.plan{padding:28px 18px}.pr{font-size:2.5rem}.plan li{font-size:.9rem}.band{margin-top:22px}}
 
 .mvb{position:static;transform:none;display:table;margin:0 auto 10px}
@@ -182,9 +192,45 @@ body{padding-bottom:84px}
 .plan .btn{font-size:.62rem;padding:10px 4px;line-height:1.2;border-radius:14px;box-shadow:0 4px 0 #6f1219,0 10px 18px #0008}
 .tag{font-size:.6rem;padding:4px 10px;top:-12px}
 }
+
+/* ===== Destaque do Plano Completo ===== */
+.plans{grid-template-columns:1fr 1.3fr;align-items:stretch;margin-top:34px}
+.plan{display:flex;flex-direction:column}
+.plan .dig{margin-top:auto}
+.plan.best{background:linear-gradient(180deg,#fffef6,#ffeeba);border:4px solid var(--gold);transform:translateY(-10px);box-shadow:0 0 0 8px #f2c14e55,0 0 60px #f2c14ecc,0 30px 60px #000c;animation:bestglow 2.6s ease-in-out infinite}
+@keyframes bestglow{0%,100%{box-shadow:0 0 0 8px #f2c14e55,0 0 40px #f2c14e99,0 30px 60px #000c}50%{box-shadow:0 0 0 12px #f2c14e33,0 0 78px #f2c14e,0 30px 60px #000c}}
+.plan.best .tag.mvb{position:absolute;top:-19px;left:50%;transform:translateX(-50%);margin:0;font-size:.95rem;padding:8px 22px;background:linear-gradient(#ff5a4d,#c4202b);color:#fff;box-shadow:0 8px 16px #0007,0 0 0 3px #ffe08a}
+.plan.best .mv{display:table;margin:0 auto 4px;background:#1d7a4f;color:#fff;border-radius:999px;padding:4px 16px;font-weight:800}
+.plan.best h3{font-size:2rem;margin-top:8px}
+.plan.best .pr{font-size:4.2rem;text-shadow:0 3px 0 #ffe08a}
+.plan.best .btn{font-size:1.1rem;padding:19px 30px;animation:bestpulse 1.7s ease-in-out infinite}
+@keyframes bestpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.plan:not(.best) .btn{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none}
+.plan:not(.best) .btn::after{display:none}
+@media (max-width:800px){
+.plans{grid-template-columns:1fr 1.18fr;gap:10px;padding-top:12px}
+.plan.best{transform:none;border-width:3px;box-shadow:0 0 0 5px #f2c14e55,0 0 30px #f2c14eaa,0 18px 36px #000c}
+.plan.best .tag.mvb{top:-14px;font-size:.62rem;padding:5px 11px;box-shadow:0 5px 10px #0007,0 0 0 2px #ffe08a}
+.plan.best .mv{font-size:.58rem;padding:2px 8px}
+.plan.best h3{font-size:1.12rem;margin-top:6px}
+.plan.best .pr{font-size:1.9rem;text-shadow:0 2px 0 #ffe08a}
+.plan.best .btn{font-size:.68rem;padding:12px 4px}
+.plan:not(.best) .btn{border-width:2px}
+.plan:not(.best){opacity:.97}
+}
+
+/* ===== Todos os CTAs animados: pulso + brilho + anel dourado ===== */
+@keyframes ringout{0%{outline:3px solid #f2c14ecc;outline-offset:0}100%{outline:3px solid #f2c14e00;outline-offset:14px}}
+.btn,.fab{animation:pulse 1.2s ease-in-out infinite,glow 1.2s ease-in-out infinite,ringout 1.8s ease-out infinite}
+.plan .btn{animation:bestpulse 1.7s ease-in-out infinite,ringout 1.8s ease-out infinite}
+.plan.best .btn{animation:bestpulse 1.7s ease-in-out infinite,ringout 1.8s ease-out infinite}
+.fab{position:relative;overflow:hidden}
+.fab::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,#0000,#fff9,#0000);transform:skewX(-20deg);animation:shine 2.4s ease-in-out infinite}
+.plan:not(.best) .btn::after{display:block;background:linear-gradient(100deg,#0000,#b3202a40,#0000)}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MWL4HSSD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <svg width="0" height="0" style="position:absolute"><symbol id="mug" viewBox="0 0 140 112"><ellipse cx="62" cy="104" rx="52" ry="6" fill="#0007"/><path d="M110 28h10a18 18 0 0 1 0 40h-10" fill="none" stroke="#fff7e6" stroke-width="9"/><path d="M12 12h98v58a30 30 0 0 1-30 30H42a30 30 0 0 1-30-30z" fill="#fff7e6"/><path d="M12 12h98v12H12z" fill="#b3202a"/><path d="M22 30h10v60H22z" fill="#0002"/></symbol></svg>
 <div class="top">🎄 Kit Digital de Natal</div>
 
@@ -261,6 +307,40 @@ var CHECKOUT={basico:"https://pay.cakto.com.br/6zrxggi_1373712",completo:"https:
 document.querySelectorAll("[data-plano]").forEach(function(a){var u=CHECKOUT[a.dataset.plano];if(u)a.href=u;});
 document.querySelectorAll(".track").forEach(function(t){Array.prototype.slice.call(t.children).forEach(function(c){t.appendChild(c.cloneNode(true))})});
 try{var f=document.getElementById("fab");new IntersectionObserver(function(e){f.classList.toggle("off",e[0].isIntersecting)},{threshold:.15}).observe(document.getElementById("planos"));}catch(e){}
+
+// ===== RASTREAMENTO (Google Analytics via Tag Manager) =====
+(function(){
+  function ev(n,p){try{gtag("event",n,p||{})}catch(e){}}
+  var PRECO={basico:5.99,completo:15.99};
+  function onde(el){
+    if(el.closest(".fab-wrap"))return"botao_fixo";
+    if(el.closest("#planos"))return"planos";
+    if(el.closest("#bonus"))return"bonus";
+    if(el.closest("#kit"))return"kit";
+    return"topo";
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a.btn,a.fab");if(!a)return;
+    var loc=onde(a),lab=(a.textContent||"").trim(),pl=a.getAttribute("data-plano");
+    ev("cta_click",{cta_text:lab,cta_location:loc,plano:pl||"",transport_type:"beacon"});
+    if(pl)ev("begin_checkout",{currency:"BRL",value:PRECO[pl]||0,plano:pl,cta_location:loc,transport_type:"beacon"});
+  },true);
+  var sd={25:0,50:0,75:0,90:0};
+  window.addEventListener("scroll",function(){
+    var h=document.documentElement,t=h.scrollHeight-h.clientHeight;if(t<=0)return;
+    var pc=(h.scrollTop||document.body.scrollTop)/t*100;
+    [25,50,75,90].forEach(function(m){if(pc>=m&&!sd[m]){sd[m]=1;ev("scroll_depth",{percent_scrolled:m})}});
+  },{passive:true});
+  if(window.IntersectionObserver){
+    var nomes={kit:"kit",bonus:"bonus",planos:"planos"},seen={};
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){var k=en.target.getAttribute("data-sec");if(k&&!seen[k]){seen[k]=1;ev("section_view",{section_name:k})}}
+    })},{threshold:.35});
+    [].forEach.call(document.querySelectorAll("section"),function(sec,i){
+      var k=nomes[sec.id]||("secao_"+(i+1));sec.setAttribute("data-sec",k);io.observe(sec);
+    });
+  }
+})();
 </script>
 </body>
 </html>
