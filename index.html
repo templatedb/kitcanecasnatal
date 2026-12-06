@@ -252,12 +252,17 @@ body{padding-bottom:84px}
 .bsave .b1{font-size:.85rem}.bsave .b2{font-size:1rem}.bsave .b2 b{font-size:1.2rem}
 .bsave .b3{font-size:1rem;padding:8px 16px}
 }
+
+/* Cronômetro fixo no topo */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;letter-spacing:.03em;padding:9px 10px;color:var(--cream);box-shadow:0 4px 10px #0007}
+.top b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:1.1em;margin-left:4px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#5c0f15;z-index:61}
 </style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MWL4HSSD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <svg width="0" height="0" style="position:absolute"><symbol id="mug" viewBox="0 0 140 112"><ellipse cx="62" cy="104" rx="52" ry="6" fill="#0007"/><path d="M110 28h10a18 18 0 0 1 0 40h-10" fill="none" stroke="#fff7e6" stroke-width="9"/><path d="M12 12h98v58a30 30 0 0 1-30 30H42a30 30 0 0 1-30-30z" fill="#fff7e6"/><path d="M12 12h98v12H12z" fill="#b3202a"/><path d="M22 30h10v60H22z" fill="#0002"/></symbol></svg>
-<div class="top">🎄 Kit Digital de Natal</div>
+<div class="top">🔥 Oferta válida até amanhã · termina em <b id="cd">--:--:--</b></div>
 
 <section class="s-red snow"><div class="wrap hero">
 <h1>+150 artes e mockups para sublimação de canecas</h1>
@@ -367,6 +372,9 @@ try{var f=document.getElementById("fab");new IntersectionObserver(function(e){f.
     });
   }
 })();
+
+// ===== CRONÔMETRO (contagem até o fim do dia) =====
+(function(){var el=document.getElementById("cd");if(!el)return;function p(n){return(n<10?"0":"")+n}function t(){var n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),d=Math.min(86399,Math.max(0,Math.ceil((m-n)/1000)));el.textContent=p(Math.floor(d/3600))+":"+p(Math.floor(d%3600/60))+":"+p(d%60)}t();setInterval(t,1000)})();
 </script>
 </body>
 </html>
