@@ -18,6 +18,13 @@ dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T18FC7KKZ4"></script>
 <script>gtag('config','G-T18FC7KKZ4',{send_page_view:false});</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2388410018674058');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Kit Digital de Natal',currency:'BRL'});
+</script>
+<!-- Cakto tracker -->
+<script async src="https://api.cakto.com.br/api/product/checkout/tracker.js"></script>
 <style>
 :root{--bg:#0a2a1e;--g2:#15402f;--red:#b3202a;--gold:#f2c14e;--cream:#fff7e6;--mute:#c4d3c9;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a2a1e}}
@@ -364,6 +371,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2388410018674058&ev=PageView&noscript=1" alt=""></noscript>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MWL4HSSD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <svg width="0" height="0" style="position:absolute"><symbol id="mug" viewBox="0 0 140 112"><ellipse cx="62" cy="104" rx="52" ry="6" fill="#0007"/><path d="M110 28h10a18 18 0 0 1 0 40h-10" fill="none" stroke="#fff7e6" stroke-width="9"/><path d="M12 12h98v58a30 30 0 0 1-30 30H42a30 30 0 0 1-30-30z" fill="#fff7e6"/><path d="M12 12h98v12H12z" fill="#b3202a"/><path d="M22 30h10v60H22z" fill="#0002"/></symbol></svg>
 <div class="top">🔥 Oferta válida até amanhã · termina em <b id="cd">--:--:--</b></div><script>(function(){var el=document.getElementById("cd");function p(n){return(n<10?"0":"")+n}function t(){var n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),d=Math.min(86399,Math.max(0,Math.ceil((m-n)/1000)));el.textContent=p(Math.floor(d/3600))+":"+p(Math.floor(d%3600/60))+":"+p(d%60)}t();setInterval(t,1000)})();</script>
@@ -472,7 +480,8 @@ try{var f=document.getElementById("fab");new IntersectionObserver(function(e){f.
     var a=e.target.closest&&e.target.closest("a.btn,a.fab");if(!a)return;
     var loc=onde(a),lab=(a.textContent||"").trim(),pl=a.getAttribute("data-plano");
     ev("cta_click",{cta_text:lab,cta_location:loc,plano:pl||"",transport_type:"beacon"});
-    if(pl)ev("begin_checkout",{currency:"BRL",value:PRECO[pl]||0,plano:pl,cta_location:loc,transport_type:"beacon"});
+    if(pl)ev("begin_checkout",{currency:"BRL",value:PRECO[pl]||0,plano:pl,cta_location:loc,transport_type:"beacon"})
+    if(pl&&window.fbq){try{fbq("track","InitiateCheckout",{value:PRECO[pl]||0,currency:"BRL",content_name:pl==="completo"?"Pacote Completo":"Pacote Básico"})}catch(e){}}
   },true);
   var sd={25:0,50:0,75:0,90:0};
   window.addEventListener("scroll",function(){
