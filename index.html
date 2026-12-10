@@ -8,16 +8,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"></noscript>
-<!-- Google Tag Manager + Google Analytics (mesmos IDs da página anterior) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWL4HSSD"></script>
+<!-- Google Tag Manager + Google Analytics -->
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
+gtag('config','G-T18FC7KKZ4',{send_page_view:false});
 dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWL4HSSD"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T18FC7KKZ4"></script>
-<script>gtag('config','G-T18FC7KKZ4',{send_page_view:false});</script>
+<script>
+/* plano B: se o Tag Manager não carregar, a própria página conta a visita */
+addEventListener("load",function(){setTimeout(function(){try{if(!(window.google_tag_manager&&window.google_tag_manager["GTM-MWL4HSSD"])){gtag("event","page_view")}}catch(e){}},2500)});
+</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
