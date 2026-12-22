@@ -47,6 +47,19 @@ ol.cards li{background:#FBF7F0;border-radius:20px;padding:24px 18px}
 .p .cta{background:#fff;border:2px solid #D9C9B2}
 .p details summary{color:#3B2A20}
 .p .plan.top{animation-name:glowr}@keyframes glowr{0%,100%{box-shadow:0 0 0 0 rgba(79,107,74,.45)}50%{box-shadow:0 0 0 12px rgba(79,107,74,0)}}
+@media (max-width:760px){
+main>section:first-child .row{flex-direction:column;flex-wrap:nowrap;gap:0;align-items:center}
+main>section:first-child .row>div:first-child{display:contents}
+main>section:first-child .row>div:first-child>*{order:2;max-width:100%}
+main>section:first-child .row>div:first-child>.tag,main>section:first-child h1{order:0}
+main>section:first-child .row>div:last-child{order:1;flex:none;width:100%;margin:0 0 16px}
+.p main img,.p section img{display:block;margin-left:auto!important;margin-right:auto!important}
+.p section img{max-width:240px}
+.p section:first-child img{max-width:250px;border-width:5px}
+.p .card img{max-width:210px}
+.p .ctaimg{max-width:210px}
+.p section.white:not(.c) img,.p section.white.c img{max-width:100%}
+}
 </style>
 
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{background:#FBF7F0}</style>
