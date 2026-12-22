@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Presentes com Carinho</title>
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;800&display=swap">
 <style>
 body{margin:0}
 a{color:#4F6B4A}a:hover{color:#3C5238}
@@ -25,6 +25,28 @@ ol{list-style:none;padding:0}ol b{display:inline-block;width:40px;height:40px;li
 .plan{background:#fff;border:1px solid #D9C9B2;border-radius:20px;padding:32px;display:flex;flex-direction:column}.plan ul{flex:1}
 .price{font-size:44px;font-weight:800;color:#3B2A20;margin:0 0 16px}
 .plan{position:relative;transition:transform .25s,box-shadow .25s}.plan:hover,.plan:focus-within{transform:translateY(-8px);box-shadow:0 18px 36px rgba(75,50,30,.18)}.plan .btn:active{transform:scale(.96)}.plan.top{animation:glow 2.4s ease-in-out infinite}.badge{position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#4F6B4A;color:#fff;font-weight:800;font-size:15px;padding:5px 18px;border-radius:30px}.plan.top .btn{animation:pulse 1.8s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(79,107,74,.45)}50%{box-shadow:0 0 0 12px rgba(79,107,74,0)}}@keyframes pulse{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.07)}20%{transform:scale(1)}30%{transform:scale(1.05)}}@media (prefers-reduced-motion:reduce){.plan,.plan.top{animation:none;transition:none}}.btn{animation:pulse 1.8s ease-in-out infinite;box-shadow:0 8px 18px rgba(79,107,74,.35);transition:background .2s,box-shadow .2s}.btn:hover,.btn:focus-visible{background:#3C5238;box-shadow:0 12px 26px rgba(79,107,74,.5)}.btn:active{filter:brightness(.85)}.cta{display:flex;flex-wrap:wrap;align-items:center;gap:36px;padding:32px;background:#FBF7F0;border:1px solid #D9C9B2;border-radius:28px;box-shadow:0 24px 60px rgba(75,50,30,.16)}.cta>*{flex:1 1 280px;min-width:0}.ctaimg{width:100%;max-width:360px;margin:0 auto;border-radius:20px;box-shadow:0 14px 30px rgba(75,50,30,.2);animation:float 5s ease-in-out infinite}.cta .btn{position:relative;overflow:hidden}@keyframes float{50%{transform:translateY(-10px)}}@keyframes shine{55%,100%{left:130%}}@media (prefers-reduced-motion:reduce){.ctaimg{animation:none}}h1,h2,h3,.price{font-family:Fredoka,Nunito,sans-serif}.p h1,.p h2{font-weight:600}.p .cta .btn,.p .ctaimg{animation:none}.p{zoom:.85}.p .tag,.p .badge{font-size:18px}details{border-bottom:1px solid #D9C9B2;text-align:left}summary{cursor:pointer;font-weight:600;padding:16px 0}
+main>section:first-child{background:linear-gradient(180deg,#F1E8DA,#FBF7F0)}
+main>section:first-child img{border:8px solid #fff;box-shadow:0 22px 48px rgba(75,50,30,.2)}
+main>section:first-child .tag{display:inline-block;background:#fff;color:#4F6B4A;padding:5px 16px;border-radius:30px;margin-top:0}
+.p h2::after{content:"";display:block;width:48px;height:3px;border-radius:3px;background:#B0936F;margin:12px auto 0}.p .cta h2::after{content:none}
+.card{background:#fff;border:1px solid #E8DCCB;border-radius:24px;padding:14px 14px 20px;box-shadow:0 12px 30px rgba(75,50,30,.1);text-align:center}
+.card img{border:1px solid #EFE6DA}
+ul.ok li::marker{content:"\2713  ";color:#4F6B4A}
+ol.cards li{background:#FBF7F0;border-radius:20px;padding:24px 18px}
+.p details{background:#fff;border:1px solid #E3D6C3;border-radius:16px;padding:0 18px;margin-bottom:10px}
+@media (max-width:760px){.s{padding:44px 16px}main>section:first-child{padding-top:20px}main>section:first-child .row>div:last-child{order:-1;flex-basis:100%}}
+.p{background:#FBF7F0;color:#4A372B}
+.p h1,.p h2,.p h3,.p .price{font-family:"Baloo 2",Nunito,sans-serif;color:#3B2A20;font-weight:700}
+.p .beige{background:#F1E8DA}.p .white{background:#fff}
+.p .btn{font-family:"Baloo 2",Nunito,sans-serif;font-size:21px;background:linear-gradient(135deg,#4F6B4A,#3C5238);color:#fff!important;border:3px solid #fff;box-shadow:0 10px 24px rgba(60,82,56,.35);padding:14px 32px}
+.p .btn:hover{background:#2F422B}
+.p .tag{color:#3C5238}.p ol b{background:#4F6B4A}
+.p .plan{border:2px solid #D9C9B2;border-radius:28px}.p .plan.top{border:4px solid #4F6B4A!important;background:linear-gradient(180deg,#F4F1E8,#fff)}
+.p .badge{background:#3C5238}
+.p .card{border:2px solid #E8DCCB}
+.p .cta{background:#fff;border:2px solid #D9C9B2}
+.p details summary{color:#3B2A20}
+.p .plan.top{animation-name:glowr}@keyframes glowr{0%,100%{box-shadow:0 0 0 0 rgba(79,107,74,.45)}50%{box-shadow:0 0 0 12px rgba(79,107,74,0)}}
 </style>
 
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{background:#FBF7F0}</style>
